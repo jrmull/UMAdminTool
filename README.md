@@ -1,3 +1,4 @@
+
 # UMAdminTool
 
 A command-line Java utility to administer **webMethods Universal Messaging** (UM) servers using the **nAdminAPI**.  
@@ -14,7 +15,7 @@ Supports creation and deletion of queues, channels, clusters, and realms, as wel
   - Realm nodes in a cluster
 - 📥 Import a realm configuration from an **Enterprise Manager-exported XML**
 - 📄 Supports input via:
-  - JSON config file
+  - `.properties` config file
   - Environment variables
 
 ---
@@ -35,36 +36,37 @@ Supports creation and deletion of queues, channels, clusters, and realms, as wel
 mvn clean package
 ```
 
-This will generate:
-
-target/um-admin-tool-1.0-SNAPSHOT.jar
+---
 
 ## 📄 Usage
 
-You can run the tool using either a JSON configuration file or environment variables.
+You can run the tool using either a `.properties` configuration file or environment variables.
 
-## 🔧 CLI: Using JSON Config
-Example config.json:
+---
 
-```
-{
-  "url": "nsp://localhost:9000",
-  "action": "create",
-  "type": "channel",
-  "name": "testChannel",
-  "folder": "/demo"
-}
-```
+### 🔧 CLI: Using a Properties Config
 
-Run the tool:
+#### Example `config.properties`:
 
-```
-java -jar target/um-admin-tool-1.0-SNAPSHOT.jar --config config.json
+```properties
+url=nsp://localhost:9000
+action=create
+type=channel
+name=TestChannel
+folder=/demo
 ```
 
-## 🌿 CLI: Using Environment Variables
+Run it:
 
+```bash
+java -jar target/um-admin-tool-1.0-SNAPSHOT.jar --config config.properties
 ```
+
+---
+
+### 🌿 CLI: Using Environment Variables
+
+```bash
 export UM_URL=nsp://localhost:9000
 export UM_ACTION=create
 export UM_TYPE=queue
@@ -74,29 +76,23 @@ export UM_FOLDER=/demo
 java -jar target/um-admin-tool-1.0-SNAPSHOT.jar
 ```
 
+---
+
 ## 🛠 Actions and Parameters
-| Action         | Type      | Additional Required Params      |
-| -------------- | --------- | ------------------------------- |
-| `create`       | `channel` | `name`, `folder` (optional)     |
-| `create`       | `queue`   | `name`, `folder` (optional)     |
-| `create`       | `cluster` | *(none)*                        |
-| `create`       | `realm`   | `realmUrl`                      |
-| `delete`       | `channel` | `name`, `folder` (optional)     |
-| `delete`       | `queue`   | `name`, `folder` (optional)     |
-| `delete`       | `cluster` | *(none)*                        |
-| `delete`       | `realm`   | `realmUrl`                      |
-| `import-realm` | *(none)*  | `xmlFile`, `replace` (optional) |
 
-## 📥 Import Realm from XML
+| Action         | Type       | Additional Required Params        |
+|----------------|------------|-----------------------------------|
+| `create`       | `channel`  | `name`, `folder` (optional)       |
+| `create`       | `queue`    | `name`, `folder` (optional)       |
+| `create`       | `cluster`  | *(none)*                          |
+| `create`       | `realm`    | `realmUrl`                        |
+| `delete`       | `channel`  | `name`, `folder` (optional)       |
+| `delete`       | `queue`    | `name`, `folder` (optional)       |
+| `delete`       | `cluster`  | *(none)*                          |
+| `delete`       | `realm`    | `realmUrl`                        |
+| `import-realm` | *(none)*   | `xmlFile`, `replace` (optional)   |
 
-```
-{
-  "url": "nsp://localhost:9000",
-  "action": "import-realm",
-  "xmlFile": "exportedRealm.xml",
-  "replace": true
-}
-```
+---
 
 ## 📁 Project Structure
 
@@ -104,52 +100,17 @@ java -jar target/um-admin-tool-1.0-SNAPSHOT.jar
 um-admin-tool/
 ├── pom.xml
 ├── lib/
-│   └── nAdminAPI.jar      # ← Required manually from UM installation
+│   └── nAdminAPI.jar
 ├── src/
 │   └── main/java/com/example/umadmin/
 │       └── UMAdminTool.java
-├── config.json            # ← Your optional configuration file
+├── config.properties
 └── README.md
 ```
 
+---
+
 ## 📓 Notes
 
-* Ensure the realm is reachable via nsp:// or nhp:// protocol.
-
-* For cluster operations, only one realm needs to be targeted (it manages the cluster).
-
-* The tool requires administrative access rights.
-
-## 🧪 Example Operations
-
-**Create a Cluster**
-
-```
-{
-  "url": "nsp://host1:9000",
-  "action": "create",
-  "type": "cluster"
-}
-```
-
-**Add Realm to Cluster**
-
-```
-{
-  "url": "nsp://host1:9000",
-  "action": "create",
-  "type": "realm",
-  "realmUrl": "nsp://host2:9000"
-}
-```
-
-**Import from XML**
-
-```
-{
-  "url": "nsp://localhost:9000",
-  "action": "import-realm",
-  "xmlFile": "backup.realm",
-  "replace": true
-}
-```
+- Ensure the realm is reachable via `nsp://` or `nhp://` protocol.
+- The tool requires administrative access rights.
